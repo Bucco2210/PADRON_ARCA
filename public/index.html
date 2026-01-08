@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCA - Consulta de Padrón</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1>ARCA - Padrón de Contribuyentes</h1>
+            <p class="subtitle">Sistema de consulta de información de contribuyentes</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Consultar CUIT</h2>
+                    <div class="status-badge" id="statusBadge">
+                        <span class="status-dot"></span>
+                        <span id="statusText">Verificando...</span>
+                    </div>
+                </div>
+
+                <form id="consultaForm" class="form">
+                    <div class="input-group">
+                        <label for="cuit">CUIT a consultar</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="cuit" 
+                                name="cuit" 
+                                placeholder="20123456789"
+                                maxlength="11"
+                                pattern="[0-9]{11}"
+                                required
+                                autocomplete="off"
+                            >
+                            <button type="submit" class="btn btn-primary" id="btnConsultar">
+                                <span class="btn-text">Consultar</span>
+                                <span class="btn-loader" style="display: none;">
+                                    <svg class="spinner" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" stroke-dasharray="32" stroke-dashoffset="32">
+                                            <animate attributeName="stroke-dasharray" dur="2s" values="0 32;16 16;0 32;0 32" repeatCount="indefinite"/>
+                                            <animate attributeName="stroke-dashoffset" dur="2s" values="0;-16;-32;-32" repeatCount="indefinite"/>
+                                        </circle>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                        <small class="input-hint">Ingrese 11 dígitos sin guiones</small>
+                    </div>
+                </form>
+            </div>
+
+            <div id="resultado" class="resultado" style="display: none;">
+                <div class="resultado-header">
+                    <h3 id="resultadoTitulo"></h3>
+                    <button class="btn-close" id="btnCerrar" aria-label="Cerrar">×</button>
+                </div>
+                <div id="resultadoContenido" class="resultado-contenido"></div>
+            </div>
+
+            <div id="error" class="error-card" style="display: none;">
+                <div class="error-icon">⚠️</div>
+                <h3>Error en la consulta</h3>
+                <p id="errorMensaje"></p>
+                <div class="error-details" id="errorDetalles"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>ARCA - Administración Federal de Ingresos Públicos</p>
+            <p class="footer-info">Ambiente: <span id="ambienteInfo">-</span> | CUIT: <span id="cuitInfo">-</span></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

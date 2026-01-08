@@ -1,0 +1,39 @@
+# Certificados y claves privadas
+*.crt
+*.key
+*.pem
+*.p12
+*.pfx
+*.csr
+
+# Tokens de acceso
+ta_files/
+*.ta
+*.xml
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+.npm
+.eslintcache
+.node_repl_history
+*.tgz
+.yarn-integrity
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
